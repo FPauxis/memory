@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+
+  <title>Memory - Jogo de memória</title>
+
+  <!-- Manifesto PWA -->
+  <link rel="manifest" href="manifest.json" />
+
+  <!-- Ícone para atalhos em alguns dispositivos -->
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Seu JavaScript principal -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="container">
+    <div class="description">
+      <h1>Memory</h1>
+
+      <section class="panel">
+        <div class="status">
+          <span>Nível: <strong id="level">0</strong></span>
+          <span id="message">Clique em "Iniciar" para jogar.</span>
+        </div>
+        <!-- Use apenas UM botão de iniciar -->
+        <button id="start-Btn">Iniciar</button>
+      </section>
+    </div>
+
+    <section class="board" id="board">
+      <div class="pad green"  data-color="green"></div>
+      <div class="pad red"    data-color="red"></div>
+      <div class="pad yellow" data-color="yellow"></div>
+      <div class="pad blue"   data-color="blue"></div>
+    </section>
+  </main>
+
+  <!-- Registro do Service Worker (necessário pro PWA) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./service-worker.js')
+          .then(reg => console.log('Service Worker registrado:', reg))
+          .catch(err => console.log('Falha ao registrar o Service Worker:', err));
+      });
+    }
+  </script>
+</body>
+</html>
